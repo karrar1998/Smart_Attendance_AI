@@ -28,6 +28,8 @@ def normalize_id(v):
 
 def init_db():
     c=db()
+    c.execute('''CREATE TABLE IF NOT EXISTS students(id INTEGER PRIMARY KEY AUTOINCREMENT,student_id TEXT UNIQUE NOT NULL,full_name TEXT NOT NULL,department TEXT,specialization TEXT,stage TEXT,classroom TEXT,image_path TEXT)''')
+    c.execute('''CREATE TABLE IF NOT EXISTS attendance(id INTEGER PRIMARY KEY AUTOINCREMENT,student_id TEXT NOT NULL,lecture_name TEXT,classroom TEXT,date TEXT,first_seen TEXT,last_seen TEXT,status TEXT)''')
     c.execute('''CREATE TABLE IF NOT EXISTS classrooms(id INTEGER PRIMARY KEY AUTOINCREMENT,classroom_name TEXT UNIQUE NOT NULL,camera_ip TEXT,camera_url TEXT,active INTEGER DEFAULT 1)''')
     cols={r[1] for r in c.execute('PRAGMA table_info(classrooms)')}
     if 'camera_url' not in cols:c.execute('ALTER TABLE classrooms ADD COLUMN camera_url TEXT')
@@ -37,7 +39,10 @@ def init_db():
     c.commit(); c.close()
 init_db()
 
-face_cascade=cv2.CascadeClassifier(cv2.data.haarcascades+'haarcascade_frontalface_default.xml')
+CASCADE_PATH=os.path.join(cv2.data.haarcascades,'haarcascade_frontalface_default.xml')
+if not os.path.exists(CASCADE_PATH):
+    CASCADE_PATH=os.path.join(MODEL_FOLDER,'haarcascade_frontalface_default.xml')
+face_cascade=cv2.CascadeClassifier(CASCADE_PATH)
 
 def train_model():
     if not hasattr(cv2,'face'): return False,0,0
