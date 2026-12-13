@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+
+database/attendance.db
+students/faces/
+uploads/*
+ai/models/face_model.yml
+
+.env
+.vscode/

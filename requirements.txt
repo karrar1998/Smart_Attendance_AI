@@ -1,0 +1,5 @@
+Flask
+openpyxl
+numpy
+opencv-contrib-python
+Werkzeug
